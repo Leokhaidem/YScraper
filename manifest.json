@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp Youtube Scraper",
+  "version": "1.0",
+  "description": "Extracts Youtube video metadata from WhataSpp Web chats and export to CSV",
+  "permissions": ["storage", "downloads"],
+  "host_permissions": ["https://www.youtube.com/*", "https://youtu.be/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  }
+}
